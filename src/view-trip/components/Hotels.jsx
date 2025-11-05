@@ -2,21 +2,22 @@ import React, { useState, useEffect } from 'react';
 
 function Hotels({ trip }) {
   const [hotelImages, setHotelImages] = useState({});
-  // Use environment variable for Google Places API key
-  const apiKey = import.meta.env.VITE_GOOGLE_PLACES_API_KEY;
+  // Load keys from Vite environment variables. Provide these in a local .env (do NOT commit real keys).
+  const apiKey = import.meta.env.VITE_GOOGLE_PLACES_API_KEY || "";
 
   // Function to fetch image for a hotel using Unsplash API
   const fetchHotelImage = async (hotelName) => {
-    // Use environment variable for Unsplash API key
-    const unsplashApiKey = import.meta.env.VITE_UNSPLASH_API_KEY;
-    const url = `https://api.unsplash.com/search/photos?query=${hotelName}&client_id=${unsplashApiKey}`;
+    const unsplashApiKey = import.meta.env.VITE_UNSPLASH_API_KEY || "";
+    const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
+      hotelName
+    )}&client_id=${unsplashApiKey}`;
 
     try {
       const response = await fetch(url);
       const data = await response.json();
 
       // Check if we got images in the response
-      if (data.results.length > 0) {
+      if (data.results && data.results.length > 0) {
         const imageUrl = data.results[0].urls.small;
         setHotelImages((prev) => ({
           ...prev,
@@ -29,7 +30,7 @@ function Hotels({ trip }) {
         }));
       }
     } catch (error) {
-      console.error("Error fetching hotel image:", error);
+      console.error('Error fetching hotel image:', error);
     }
   };
 
@@ -50,7 +51,7 @@ function Hotels({ trip }) {
         {trip?.tripData?.hotels?.map((item, index) => (
           <a
             key={index}
-            href={`https://www.google.com/maps?q=${encodeURIComponent(item.hotelName + ", " + item.hotelAddress)}`}
+            href={`https://www.google.com/maps?q=${encodeURIComponent(item.hotelName + ', ' + item.hotelAddress)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative block rounded-lg shadow-lg overflow-hidden bg-transparent border border-[#A91D3A] hover:bg-[#F9E2E6] hover:scale-105 hover:shadow-2xl transition duration-300 ease-in-out"

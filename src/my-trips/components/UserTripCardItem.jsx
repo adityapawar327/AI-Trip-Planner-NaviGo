@@ -7,7 +7,7 @@ function UserTripCardItem({ trip }) {
 
   useEffect(() => {
     const fetchImage = async () => {
-      const apiKey = "36Uwobr-YikbhQOMHAexJDC-MRGuhDC_p1CxTVsEXbM"; // Replace with your Unsplash Access Key
+      const apiKey = import.meta.env.VITE_UNSPLASH_API_KEY || "";
       const location = trip?.userSelection?.location?.label;
 
       if (!location) {

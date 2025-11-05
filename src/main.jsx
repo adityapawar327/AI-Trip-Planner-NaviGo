@@ -31,7 +31,7 @@ const root = createRoot(document.getElementById('root'));
 
 root.render(
   <StrictMode>
-    <GoogleOAuthProvider clientId="884506945289-k5c8vk0t4edfnpk2vlu8n1175g47kdhg.apps.googleusercontent.com">
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID}>
       <Header />
       <RouterProvider router={router} />
     </GoogleOAuthProvider>
