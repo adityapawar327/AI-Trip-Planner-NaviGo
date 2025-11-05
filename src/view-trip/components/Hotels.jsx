@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 
 function Hotels({ trip }) {
   const [hotelImages, setHotelImages] = useState({});
-  const apiKey = "AIzaSyAI-O5CEIw3Ytzh-K7ZJHVBXc-Q5vUkllE"; // Replace with your Google Places API key
+  // Load keys from Vite environment variables. Provide these in a local .env (do NOT commit real keys).
+  const apiKey = import.meta.env.VITE_GOOGLE_PLACES_API_KEY || "";
 
   // Function to fetch image for a hotel using Unsplash API
   const fetchHotelImage = async (hotelName) => {
-    const unsplashApiKey = "36Uwobr-YikbhQOMHAexJDC-MRGuhDC_p1CxTVsEXbM"; // Replace with your Unsplash API key
-    const url = `https://api.unsplash.com/search/photos?query=${hotelName}&client_id=${unsplashApiKey}`;
+    const unsplashApiKey = import.meta.env.VITE_UNSPLASH_API_KEY || "";
+    const url = `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
+      hotelName
+    )}&client_id=${unsplashApiKey}`;
 
     try {
       const response = await fetch(url);

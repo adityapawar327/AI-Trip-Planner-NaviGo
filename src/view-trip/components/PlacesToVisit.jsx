@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 function PlacesToVisit({ trip }) {
   const [placeImages, setPlaceImages] = useState({});
-  const UNSPLASH_API_KEY = "36Uwobr-YikbhQOMHAexJDC-MRGuhDC_p1CxTVsEXbM"; // Replace with your Unsplash Access Key
+  const UNSPLASH_API_KEY = import.meta.env.VITE_UNSPLASH_API_KEY || ""; // Use env var for Unsplash Access Key
   const itinerary = trip.tripData?.itinerary;
 
   // Fetch Unsplash images for all places in the itinerary

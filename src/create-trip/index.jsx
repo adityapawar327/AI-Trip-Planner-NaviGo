@@ -149,7 +149,7 @@ function CreateTrip() {
               Where would you like to go?
             </h2>
             <GooglePlacesAutocomplete
-              apiKey="AIzaSyAI-O5CEIw3Ytzh-K7ZJHVBXc-Q5vUkllE"
+              apiKey={import.meta.env.VITE_GOOGLE_PLACES_API_KEY}
               selectProps={{
                 value: place,
                 onChange: (v) => {
